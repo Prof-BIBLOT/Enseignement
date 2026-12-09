@@ -1,0 +1,239 @@
+/* ==========================================================
+   Feuille de style — site de mathématiques (sobre, académique)
+   Pour changer la couleur principale, modifiez --accent.
+   ========================================================== */
+
+:root {
+  --accent: #1f3a5f;        /* bleu nuit */
+  --accent-clair: #e9eef5;  /* fond des titres de section */
+  --texte: #222;
+  --texte-doux: #555;
+  --fond: #fbfaf7;          /* blanc cassé */
+  --bordure: #d9d6cf;
+  --largeur: 52rem;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.65;
+}
+
+/* ---------- En-tête et navigation ---------- */
+
+header.site {
+  background: var(--accent);
+  color: #fff;
+  padding: 1.6rem 1rem 0;
+}
+
+header.site .conteneur { padding-bottom: 0; }
+
+header.site h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+header.site p.devise {
+  margin: 0.25rem 0 1rem;
+  font-style: italic;
+  color: #cfd9e8;
+  font-size: 0.95rem;
+}
+
+nav.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+nav.menu a {
+  color: #dbe4f1;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 4px 4px 0 0;
+  font-size: 0.95rem;
+}
+
+nav.menu a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+nav.menu a[aria-current="page"] {
+  background: var(--fond);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* ---------- Contenu ---------- */
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+main h2 {
+  color: var(--accent);
+  font-weight: normal;
+  font-size: 1.45rem;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 0.3rem;
+  margin-top: 2.2rem;
+}
+
+main h3 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+.mise-a-jour {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Encart d'annonce (prochain devoir, dates de stage, etc.) */
+.annonce {
+  background: var(--accent-clair);
+  border-left: 4px solid var(--accent);
+  padding: 0.8rem 1.1rem;
+  margin: 1.3rem 0;
+}
+
+.annonce p { margin: 0.3rem 0; }
+
+/* ---------- Sections repliables ---------- */
+
+details {
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  margin: 0.7rem 0;
+  background: #fff;
+}
+
+details > summary {
+  cursor: pointer;
+  padding: 0.7rem 1rem;
+  font-size: 1.05rem;
+  color: var(--accent);
+  background: var(--accent-clair);
+  list-style: none;
+  border-radius: 4px;
+}
+
+details > summary::-webkit-details-marker { display: none; }
+
+details > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.4rem;
+  font-weight: bold;
+}
+
+details[open] > summary::before { content: "−"; }
+details[open] > summary { border-radius: 4px 4px 0 0; }
+
+details .contenu { padding: 0.4rem 1.2rem 1rem; }
+
+/* Liste de ressources d'un chapitre */
+ul.ressources {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.4rem 0;
+}
+
+ul.ressources li {
+  padding: 0.2rem 0;
+  border-bottom: 1px dotted var(--bordure);
+}
+
+ul.ressources li:last-child { border-bottom: none; }
+
+.chapitre {
+  font-weight: bold;
+  margin: 1rem 0 0.2rem;
+}
+
+.note { color: var(--texte-doux); font-size: 0.92rem; }
+
+/* ---------- Tableaux (tarifs, horaires) ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.97rem;
+}
+
+th, td {
+  border: 1px solid var(--bordure);
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+}
+
+th { background: var(--accent-clair); color: var(--accent); font-weight: normal; }
+
+/* ---------- Pied de page ---------- */
+
+footer.site {
+  border-top: 1px solid var(--bordure);
+  margin-top: 3rem;
+  color: var(--texte-doux);
+  font-size: 0.88rem;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  header.site h1 { font-size: 1.4rem; }
+  nav.menu a { padding: 0.5rem 0.7rem; }
+}
+
+@media print {
+  nav.menu, footer.site { display: none; }
+  details { border: none; }
+  details > summary { background: none; }
+}
+
+/* ---------- Formulaire d'accès (page protégée) ---------- */
+
+form.acces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1.2rem 0 0.4rem;
+}
+
+form.acces input {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  min-width: 14rem;
+}
+
+form.acces button {
+  font: inherit;
+  padding: 0.5rem 1.2rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+form.acces button:hover { opacity: 0.88; }
+
+p.erreur { color: #9b1c1c; min-height: 1.5rem; }
