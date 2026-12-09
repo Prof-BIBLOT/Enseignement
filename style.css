@@ -237,3 +237,8 @@ form.acces button {
 form.acces button:hover { opacity: 0.88; }
 
 p.erreur { color: #9b1c1c; min-height: 1.5rem; }
+
+/* Formulaire de connexion à deux champs */
+form.acces > div { display: flex; flex-direction: column; gap: 0.25rem; }
+form.acces label { font-size: 0.9rem; color: var(--texte-doux); }
+form.acces { align-items: flex-end; }
